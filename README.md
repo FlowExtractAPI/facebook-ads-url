@@ -1,263 +1,164 @@
-# 🔗 Facebook Ads URL Parser
+**[Facebook Ad Library Scraper](https://apify.com/dz_omar/facebook-ads-url?fpr=smcx63)** turns any **Facebook Ad Library URL** into a structured dataset of ads. Copy the link from your browser after setting your filters, paste it in, and the ads arrive **while the run is still scraping** — you do not wait for the end.
 
-**Copy any Facebook Ad Library URL and get instant ad data** - No configuration needed.
+Perfect for **marketers**, **agencies** and **competitive-intelligence teams** who want a competitor's ads without configuring a single search parameter.
 
-> **Copy URL → Get Results → Done**
+## What does Facebook Ad Library Scraper do?
 
----
+You give it the URLs you already use in the Ad Library. It reads every filter from the URL and returns the ads.
 
-## 🚀 Quick Start
+- **Any Ad Library URL** — keyword searches, advertiser (page) searches, searches limited to specific pages, and any combination of filters
+- **Filters read from the link** — country, language, platform, active status, media type, ad category, sort order and date range
+- **Single ad links** — paste `https://www.facebook.com/ads/library/?id=…` to fetch one specific ad
+- **Live delivery** — ads land in your dataset in batches as they are scraped
+- **Several URLs per run** — each URL gets its own results limit
 
-### Step 1: Copy URL from Facebook
+### What data can you extract from the Facebook Ad Library?
 
-Open [Facebook Ad Library](https://www.facebook.com/ads/library/), use any filters you want, then copy the URL from your browser address bar.
+| Category | Fields |
+|---|---|
+| Ad content | ad text, title, caption, call-to-action, landing URL |
+| Creative | media type, thumbnails, image and video URLs, extra carousel assets |
+| Advertiser | page name, page ID, page URL, profile picture, page likes, page category |
+| Delivery | active status, start and end date, platforms, ad category |
+| Metadata | ad ID, Ad Library link, scrape timestamp, sensitive-content flag |
 
-Example URL:
-```
-https://www.facebook.com/ads/library/?q=nike&country=US&active_status=active&...
-```
+### Why use Facebook Ad Library Scraper on Apify?
 
-### Step 2: Create Input
+Running it on Apify gives you **API access**, **scheduling**, **monitoring** and **integrations** (Make, Zapier, n8n, webhooks) without managing any infrastructure. Export the dataset as JSON, CSV or Excel.
 
-Save your URL to `input.json`:
+## How to scrape the Facebook Ad Library
+
+1. Open [Facebook Ad Library](https://www.facebook.com/ads/library/) and set the filters you want.
+2. Copy the full URL from your browser's address bar.
+3. Open Facebook Ad Library Scraper in Apify Console and paste the URL into **Facebook Ad Library URLs**.
+4. Set **Max results per URL** (start small: `10`).
+5. Click **Start** — ads appear in the dataset as they are scraped.
+6. Download the results as JSON, CSV or Excel, or fetch them over the API.
+
+## How much does it cost to scrape the Facebook Ad Library?
+
+Every run bills **two Actors to your account**, because this Actor starts **[Facebook Ads Scraper Pro](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)** to do the scraping:
+
+1. **This Actor** — a small fee per ad delivered, plus a start fee
+2. **Facebook Ads Scraper Pro** — its own per-ad price, billed by that Actor and visible as a separate run in your account (see its [pricing](https://apify.com/dz_omar/facebook-ads-scraper-pro/pricing?fpr=smcx63))
+
+| Event | No paid plan | Bronze | Silver | Gold |
+|---|---|---|---|---|
+| Ad delivered (this Actor) | $0.0003 | $0.00027 | $0.00025 | $0.0002 |
+| Actor start (this Actor, per run) | $0.001 | $0.001 | $0.001 | $0.001 |
+| Ad scraped (Facebook Ads Scraper Pro) | $0.0006 | $0.00055 | $0.0005 | $0.0004 |
+
+- **1,000 ads cost about $0.90** with no paid plan and **$0.60** on Gold, both Actors combined (plus the start fee).
+- Set a **maximum cost per run** and the Actor sizes the run so the combined price of both Actors stays inside it.
+- Accounts without a paid Apify plan receive a capped sample (up to 200 results per run) — a paid plan unlocks the full result set.
+- Test with `10` results per URL first.
+
+## Input and output examples
+
+### Input
 
 ```json
 {
   "URLAds": [
-    {
-      "url": "https://www.facebook.com/ads/library/?q=nike&country=US&..."
-    }
+    { "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=nike&search_type=keyword_unordered&sort_data[mode]=total_impressions&sort_data[direction]=desc" },
+    { "url": "https://www.facebook.com/ads/library/?id=907653308384731" }
   ],
-  "maxResultsPerURL": 200
+  "maxResultsPerURL": 50
 }
 ```
 
-### Step 3: Run Actor
+| Input field | What it does |
+|---|---|
+| `URLAds` | One or more Facebook Ad Library URLs — searches, advertiser pages or single ad links |
+| `maxResultsPerURL` | Maximum ads collected from each URL (minimum 10, default 10) |
 
-```bash
-apify call dz_omar/facebook-ads-url --input input.json
-```
+### Output
 
-### Step 4: Get Results
-
-Results appear in your dataset - same format as - **[facebook-ads-scraper-pro!](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)**
-
----
-
-
----
-
-## ⚠️ Important: This Actor Runs Facebook Ads Scraper Pro — and You Are Charged for It
-
-This Actor is a **URL-based wrapper**. It does **not scrape ads itself**.
-
-When you run **[Facebook Ads URL Parser](https://apify.com/dz_omar/facebook-ads-url?fpr=smcx63)**:
-
-1. It starts **[Facebook Ads Scraper Pro](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)** **in your own Apify account**, passing it your URLs
-2. Facebook Ads Scraper Pro reads the filters from each URL and scrapes the ads
-3. Every ad is copied into this Actor's dataset **as soon as it is scraped** — you don't have to wait for the run to finish
-
-### 💳 Billing — please read
-
-* **Facebook Ads Scraper Pro is a paid, pay-per-event Actor.** Every run of this Actor starts a Facebook Ads Scraper Pro run, and **you are charged Facebook Ads Scraper Pro's prices** (a small start fee plus a fee per ad scraped) — exactly as if you had run it yourself
-* See the current prices on the **[Facebook Ads Scraper Pro pricing tab](https://apify.com/dz_omar/facebook-ads-scraper-pro/pricing?fpr=smcx63)**
-* This Actor adds **no extra fee** of its own — you only pay for the ads Facebook Ads Scraper Pro collects, plus the usual platform usage of both runs
-* `maxResultsPerURL` controls how many ads (and so how many charges) each URL can produce
-* Apify free-plan accounts get a **sample of up to 200 results per run** (a Facebook Ads Scraper Pro limit)
-
-### What you will see in your account
-
-* **Two runs** for each execution: this one, and the Facebook Ads Scraper Pro run it started. This is expected
-* The log of this run links to the Facebook Ads Scraper Pro run so you can watch it live
-* **Aborting this run also aborts the Facebook Ads Scraper Pro run**, so charges stop
-* Nothing runs automatically — Facebook Ads Scraper Pro only starts when you start this Actor
-
-If you prefer full control over parameters (keywords, advertisers, ad-detail enrichment), run the scraper directly:
-
-👉 **[Facebook Ads Scraper Pro](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)**
-
----
-
-## When to Use This Actor
-
-Use **Facebook Ads URL Parser** if you want to:
-
-* Re-run saved Facebook Ad Library URLs
-* Automate competitor monitoring using copied URLs
-* Avoid manually configuring search parameters
-
-Use **Facebook Ads Scraper Pro** if you want:
-
-* Direct parameter-based control
-* Clear visibility into compute usage per run
-* Advanced scraping options
-
----
-
-### ✅ Transparency Notice
-
-This Actor intentionally runs **Facebook Ads Scraper Pro** in your account to ensure consistent output and feature parity with the main scraper, and that run is **billed to you at Facebook Ads Scraper Pro's prices**. This behavior is by design and not an automatic or hidden trigger.
-
----
-
-## 📋 Input Format
-
-That's it. Just two fields:
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `URLAds` | array | ✅ Yes | Array of Facebook Ad Library URLs |
-| `maxResultsPerURL` | integer | ❌ No | Max ads per URL (default: 10, range: 10-∞) |
-
-### Example
-
-**Multiple URLs:**
-```json
-{
-  "URLAds": [
-    {"url": "https://www.facebook.com/ads/library/?q=nike&..."},
-    {"url": "https://www.facebook.com/ads/library/?q=adidas&..."},
-    {"url": "https://www.facebook.com/ads/library/?search_type=page&view_all_page_id=12345&..."}
-  ],
-  "maxResultsPerURL": 10
-}
-```
-
-**With Custom Limit:**
-```json
-{
-  "URLAds": [
-    {"url": "https://www.facebook.com/ads/library/?..."}
-  ],
-  "maxResultsPerURL": 500
-}
-```
-
----
-
-## 📤 Output
-
-You get the exact same ad data as the main scraper:
+Each ad is one dataset item:
 
 ```json
 {
-  "id": "1234567890",
+  "id": "1702938977100376",
+  "page_id": "15087023444",
   "page_name": "Nike",
-  "page_likes": 5000000,
-  "text": "Just Do It",
-  "title": "Campaign Title",
-  "start_date": "2024-01-15",
+  "page_likes": 39488322,
+  "page_category": "Sportswear",
+  "ad_url": "https://www.facebook.com/ads/library/?id=1702938977100376",
+  "text": "Bring sports more fully into your day with the Nike App.",
+  "title": "Nike Run Swift 3 Women's Road Running Shoes",
+  "cta_text": "Install now",
+  "media": { "type": "image", "primary_thumbnail": "https://scontent-hou1-1.xx.fbcdn.net/…" },
+  "start_date": "2025-04-07",
   "is_active": true,
-  "media": {
-    "type": "image",
-    "primary_thumbnail": "https://..."
-  },
-  ...
+  "platforms": ["FACEBOOK", "INSTAGRAM"],
+  "scraped_at": "2026-11-27T17:38:31.622Z"
 }
 ```
 
-Each ad is one item in your dataset.
+If a URL cannot be used, you get a short guidance item for it instead of an ad — those items are never billed.
+
+## Other Actors you might need
+
+<!-- RECOMMENDED:START (generated by apify-actor-forge/tools/recommend.py; edits inside are overwritten) -->
+
+| Actor | What it adds |
+|---|---|
+| **[Facebook Ads Scraper Pro](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)** | Extract Facebook Ad Library data: creatives, targeting & metrics. |
+| **[Facebook Comment Scraper](https://apify.com/dz_omar/facebook-comment-scraper?fpr=smcx63)** | Comments & threaded replies from Facebook reels, videos, photos, posts & groups |
+| **[Facebook Posts Scraper](https://apify.com/dz_omar/facebook-posts-scraper?fpr=smcx63)** | Groups & Profiles & NO COOKIES |
+| **[Facebook Marketplace Scraper](https://apify.com/dz_omar/facebook-marketplace-scraper?fpr=smcx63)** | Sellers, Vehicles & Rentals |
+| **[Facebook Reviews Scraper](https://apify.com/dz_omar/facebook-reviews-scraper?fpr=smcx63)** | Recommendations & Owner Replies |
+
+<!-- RECOMMENDED:END -->
+
+## FAQ
+
+### Why do I see two runs for one execution?
+
+This Actor starts Facebook Ads Scraper Pro in your account to do the scraping, so each execution shows both runs. The run log links to the second one so you can watch it live.
+
+### What if I abort the run or the cost limit is reached?
+
+Aborting this run also aborts Facebook Ads Scraper Pro, so charges stop. Ads already scraped are still delivered to your dataset, and every ad billed by this Actor is in the dataset.
+
+### Can I scrape a single ad?
+
+Yes. Paste a link of the form `https://www.facebook.com/ads/library/?id=…` and that ad is returned.
+
+### Which filters are supported?
+
+Everything in the Ad Library URL: keyword or advertiser search, country, languages, platforms, active status, media type, ad category, sort order and start-date range.
+
+### Can I schedule runs?
+
+Yes. Use Apify's built-in scheduler or call the Actor from the API to monitor competitors on a recurring basis.
+
+### Is it legal to scrape the Facebook Ad Library?
+
+The Actor only reads ads that Meta publishes in the public Ad Library, with no login and no cookies. You remain responsible for how you use the data and for complying with applicable laws and regulations.
+
+### Need something custom?
+
+Write to [support@flowextractapi.com](mailto:support@flowextractapi.com) for custom solutions, feature requests or help with a run.
+
+## Support
+
+- 🌐 **Website:** [flowextractapi.com](https://flowextractapi.com)
+- 📧 **Email:** [support@flowextractapi.com](mailto:support@flowextractapi.com)
+- 💬 **GitHub:** [FlowExtractAPI](https://github.com/FlowExtractAPI)
+- 💼 **LinkedIn:** [flowextract-api](https://www.linkedin.com/in/flowextract-api/)
+- 🐦 **X (Twitter):** [@FlowExtractAPI](https://x.com/FlowExtractAPI)
+- 📱 **Facebook:** [flowextractapi](https://www.facebook.com/flowextractapi)
+- 🎵 **TikTok:** [@flowextractapi](https://www.tiktok.com/@flowextractapi)
+
+## Legal & compliance
+
+- **Public data only** — processes ads visible to any visitor of the Ad Library, no login, no cookies.
+- **Rate limiting** — modest request rates with back-off.
+- **Data protection** — no storage of personal information or unauthorized data collection.
+- **Commercial use** — suitable for business intelligence and research.
+- No affiliation with or endorsement by Meta or Facebook is implied.
 
 ---
 
-## 💡 Common Scenarios
-
-### Monitor Competitor Ads
-Copy the URL after searching for your competitor:
-```json
-{
-  "URLAds": [
-    {"url": "https://www.facebook.com/ads/library/?q=competitor_brand&..."}
-  ]
-}
-```
-
-### Track Specific Brand
-Copy the URL after selecting a page:
-```json
-{
-  "URLAds": [
-    {"url": "https://www.facebook.com/ads/library/?search_type=page&view_all_page_id=15087023444&..."}
-  ]
-}
-```
-
-### Analyze Multiple Regions
-Copy URLs from different countries:
-```json
-{
-  "URLAds": [
-    {"url": "https://www.facebook.com/ads/library/?q=nike&country=US&..."},
-    {"url": "https://www.facebook.com/ads/library/?q=nike&country=GB&..."},
-    {"url": "https://www.facebook.com/ads/library/?q=nike&country=DE&..."}
-  ],
-  "maxResultsPerURL": 100
-}
-```
-
----
-
-## ✅ Supported URLs
-
-- ✅ Keyword search URLs
-- ✅ Advertiser/page search URLs
-- ✅ Date-filtered URLs
-- ✅ Country/language-filtered URLs
-- ✅ Platform-filtered URLs
-- ✅ Single ad links (`https://www.facebook.com/ads/library/?id=...`)
-- ✅ Any Facebook Ad Library URL
-
----
-
-## 🔗 Related Actors
-
-- **[facebook-ads-scraper-pro](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)** - Direct search using parameters (advanced)
-
----
-
-## 🤝 Support & Resources
-
-## 📞 Support
-
-### Get Help
-
-- 🌐 **Website**: [flowextractapi.com](https://flowextractapi.com)
-- 📧 **Email**: [flowextractapi@outlook.com](mailto:flowextractapi@outlook.com)
-- 🙋 **Apify Profile**: [FlowExtract API](https://apify.com/dz_omar?fpr=smcx63)
-- 💬 **GitHub Issues**: [FlowExtractAPI](https://github.com/FlowExtractAPI)
-
-### Social Media
-
-- 💼 **LinkedIn**: [flowextract-api](https://www.linkedin.com/in/flowextract-api/)
-- 🐦 **Twitter**: [@FlowExtractAPI](https://x.com/FlowExtractAPI)
-- 📱 **Facebook**: [flowextractapi](https://www.facebook.com/flowextractapi)
-
-## 🌟 Related Actors by FlowExtract API
-
-### 🎬 Video & Media
-- **[YouTube Transcript Extractor](https://apify.com/dz_omar/youtube-transcript-metadata-extractor?fpr=smcx63)** - Extract transcripts with timestamps
-- **[YouTube Scraper Pro](https://apify.com/dz_omar/Youtube-Scraper-Pro?fpr=smcx63)** - Complete channel and playlist extraction
-- **[Zoom Scraper](https://apify.com/dz_omar/zoom-scraper?fpr=smcx63)** - Download recordings and transcripts
-- **[Loom Scraper](https://apify.com/dz_omar/loom-video-scraper?fpr=smcx63)** - Loom video and transcript extraction
-
-### 🏠 Real Estate
-- **[Idealista Scraper API](https://apify.com/dz_omar/idealista-scraper-api?fpr=smcx63)** - Spanish property data with API
-- **[Idealista Scraper](https://apify.com/dz_omar/idealista-scraper?fpr=smcx63)** - Real estate listings extractor
-
-### 🛠️ Developer Tools
-- **[Screenshot](https://apify.com/dz_omar/screenshot?fpr=smcx63)** - Fast webpage screenshots
-- **[Ultimate Screenshot](https://apify.com/dz_omar/ultimate-screenshot?fpr=smcx63)** - Advanced screenshot tool
-- **[Network Security Scanner](https://apify.com/dz_omar/network-security-scanner?fpr=smcx63)** - Security vulnerability scanner
-
-### 📱 Social Media
-- **[Facebook Ads Scraper Pro](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)** - Extract Facebook ads data
-
----
-
-### **⚖️ Legal & Compliance**
-- **Public Data Access**: Only processes publicly available Facebook Ad Library data
-- **Rate Limiting**: Respects Facebook's service limits and terms of use
-- **Data Protection**: No storage of personal information or unauthorized data collection
-- **Commercial Use**: Suitable for business intelligence and research applications
-
----
+*Facebook Ad Library Scraper — by FlowExtract API. Turn any website into structured data.*
